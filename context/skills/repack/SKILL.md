@@ -11,13 +11,14 @@ description: >-
 
 A long session degrades: early context gets compressed or lost, and every turn costs more. Repack
 moves what matters into a handoff file, so a fresh session picks the work up with none of the
-weight. The agent cannot clear or compact a session — that is always the user's `/clear` (or
-`/compact`).
+weight. A session is cleared only on the user's word: their own `/clear` (or `/compact`), or their
+click on the clear this skill offers where the harness lets the agent clear the chat.
 
 ## Steps
 
 1. **Topic already done?** If the user says so (or the work is landed and nothing is pending),
-   skip the handoff: say in one line that the topic is closed and `/clear` is safe. Stop.
+   skip the handoff: say in one line that the topic is closed and `/clear` is safe, with the
+   clear offer of step 5. Stop.
 2. **Close what's open.** Uncommitted work: commit it per the project's commit rules (the `commit`
    skill where enabled), or name it in the handoff as uncommitted — never leave it unmentioned.
 3. **Write the handoff.** Work under a skill that keeps its own handoff goes there, not to
@@ -26,10 +27,15 @@ weight. The agent cannot clear or compact a session — that is always the user'
    and the 4k cap — or write `.agent/handoff.md` yourself: current state
    (branch, last commit, what is done), decisions a cold session can't re-derive, the exact next
    step, and open questions. Facts, not narrative; no secrets or personal data.
-4. **Hand over.** Two things, nothing else: one line naming the handoff path (run `/clear`, then
+4. **Hand over.** Two things, nothing else: one line naming the handoff path (copy, clear, then
    paste), and the resume prompt below as a fenced code block — the exact text to paste, never
    described in prose. No recap of the handoff's content. Offer `/compact` instead only if they'd
    rather keep this thread.
+5. **Offer the clear.** Where the harness gives you a tool that clears this session (the Claude
+   desktop app does — check the deferred tools too), end the hand-over with a `Clear` button: a
+   suggested reply in the app's next-step box, else one line ("say `clear`"). Call the tool only
+   on that click, in the next turn, with no other text. Never in the hand-over turn itself — the
+   chat would be gone before the user copied the block. No such tool: the user runs `/clear`.
 
 ## The resume prompt
 
@@ -55,4 +61,5 @@ A worktree topic, for example:
 ## Rules
 
 - Don't start new work after the handoff is written — the next step belongs to the fresh session.
+- Never clear the session unasked — only on the user's click or word, after the hand-over.
 - The handoff is for the next session, not a report: no recap of this conversation's process.
