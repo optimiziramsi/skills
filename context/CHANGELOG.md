@@ -2,7 +2,7 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
-## 0.2.4 — unreleased
+## 0.2.4 — 2026-11-29
 
 - `/repack` ends the hand-over with a `Clear` button where the app lets the chat clear itself
   (the Claude desktop app): copy the resume prompt, click, paste. The chat is cleared only on that
