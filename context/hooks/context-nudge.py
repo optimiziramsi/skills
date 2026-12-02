@@ -17,7 +17,7 @@ The user answers a pending nudge in plain words, caught on their next prompt:
   "keep going" / "no handoff" / "stop reminding" → silence this level (a higher one still nudges)
   "topic done" / "already done"              → the handoff is moot: no more nudges this session
 
-Config: CONTEXT_WINDOW_TOKENS (default 1000000), CONTEXT_NUDGE_AT (default 20,30,55 — percent),
+Config: CONTEXT_WINDOW_TOKENS (default 1000000), CONTEXT_NUDGE_AT (default 15,25,35 — percent),
         CONTEXT_SNOOZE_PCT (default 5)
 Off: CONTEXT_NUDGE_OFF=1
 """
@@ -44,9 +44,9 @@ def window():
 
 
 def levels():
-    raw = hookio.setting("CONTEXT_NUDGE_AT", "20,30,55")
+    raw = hookio.setting("CONTEXT_NUDGE_AT", "15,25,35")
     out = sorted({int(x) for x in re.findall(r"\d+", raw) if 0 < int(x) <= 100})
-    return out or [20, 30, 55]
+    return out or [15, 25, 35]
 
 
 def tier(level):
