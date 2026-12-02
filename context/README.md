@@ -15,7 +15,7 @@ so a fresh session (`/clear` → `/continue`) picks the work up with none of the
     UserPromptSubmit + PostToolUse — reads the last main-thread assistant message's `usage` from
     the transcript (input + cache-creation + cache-read + output tokens; subagent turns don't
     count) and nudges once per threshold per session, in three tiers (below). Defaults:
-    **20% / 30% / 55% of a 1M window** — 200k / 300k / 550k tokens. Fails open.
+    **15% / 25% / 35% of a 1M window** — 150k / 250k / 350k tokens. Fails open.
 
 - name: `repack`
   kind: skill + command
@@ -30,11 +30,11 @@ so a fresh session (`/clear` → `/continue`) picks the work up with none of the
 
 What a threshold says depends on its place in the sorted `CONTEXT_NUDGE_AT` list:
 
-- **Hint** (default 20%) — a one-line note for you only. The model is told nothing, so it does not
+- **Hint** (default 15%) — a one-line note for you only. The model is told nothing, so it does not
   stop to mention it mid-task.
-- **Action** (default 30%) — the note for you says it's time for a handoff, and the model is told to
+- **Action** (default 25%) — the note for you says it's time for a handoff, and the model is told to
   say so at its next stopping point and offer `/repack`.
-- **Red alert** (default 55%) — past the safe range. The note says to hand off now, and the model is
+- **Red alert** (default 35%) — past the safe range. The note says to hand off now, and the model is
   told to finish the step it is in, start nothing new, and say in its next report that a handoff is
   needed now.
 
@@ -60,7 +60,7 @@ In a settings.json `env` block — `~/.claude/settings.json` for every project, 
 `.claude/settings.json` to share, `.claude/settings.local.json` for yourself:
 
 - `CONTEXT_WINDOW_TOKENS` — window size, default `1000000`. Set `200000` for 200k-window models.
-- `CONTEXT_NUDGE_AT` — percent thresholds, default `20,30,55`; any number of levels. The last is
+- `CONTEXT_NUDGE_AT` — percent thresholds, default `15,25,35`; any number of levels. The last is
   the red alert, the one before it the action level, earlier ones are hints (see above).
 - `CONTEXT_SNOOZE_PCT` — how much more a "remind me later" waits, default `5`.
 

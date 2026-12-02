@@ -2,6 +2,11 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
+## 0.2.5 — unreleased
+
+- Default thresholds are `15,25,35` (were `20,30,55`): the red alert now comes at 350k of a 1M
+  window, the hint and the action level earlier to match.
+
 ## 0.2.4 — 2026-11-29
 
 - `/repack` ends the hand-over with a `Clear` button where the app lets the chat clear itself
