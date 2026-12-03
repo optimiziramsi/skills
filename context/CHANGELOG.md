@@ -2,6 +2,11 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
+## 0.2.6 — 2026-12-03
+
+- `/repack` no longer offers a `Clear` button: a button click goes through the model as a reply,
+  not as a direct `/clear`, so you run `/clear` yourself again.
+
 ## 0.2.5 — 2026-12-03
 
 - Default thresholds are `15,25,35` (were `20,30,55`): the red alert now comes at 350k of a 1M
