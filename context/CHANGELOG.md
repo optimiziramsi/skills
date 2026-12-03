@@ -2,7 +2,7 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
-## 0.2.6 — unreleased
+## 0.2.6 — 2026-12-03
 
 - `/repack` no longer offers a `Clear` button: a button click goes through the model as a reply,
   not as a direct `/clear`, so you run `/clear` yourself again.
