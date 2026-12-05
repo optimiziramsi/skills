@@ -2,6 +2,11 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
+## 0.2.7 — unreleased
+
+- `/repack`'s resume prompt is plain text `Let's continue <topic> — read the handoff in <path>`,
+  no longer a `/continue` command: a pasted `/` line opened a modal in the desktop app.
+
 ## 0.2.6 — 2026-12-03
 
 - `/repack` no longer offers a `Clear` button: a button click goes through the model as a reply,

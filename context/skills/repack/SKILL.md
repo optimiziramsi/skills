@@ -34,7 +34,7 @@ weight. The agent cannot clear or compact a session — that is always the user'
 ## The resume prompt
 
 ```
-/continue <topic> — read the handoff in <path>
+Let's continue <topic> — read the handoff in <path>
 ```
 
 A worktree topic, for example:
@@ -43,8 +43,9 @@ A worktree topic, for example:
 /parallel-work:worktree continue login-form — read the Handoff section in .agent/plan/261114_075116_login-form.md
 ```
 
-- The command is `/continue` where the `session` plugin is enabled, else `continue` — or the
-  skill the work runs under, by its full `/plugin:skill` name.
+- Plain text `Let's continue`, never a `/continue` slash command (in the desktop app a pasted `/`
+  line opens a modal instead of sending). The `session` plugin's `continue` skill
+  triggers on it. Work under another skill keeps that skill's full `/plugin:skill` name.
 - The path is the handoff file actually written in step 3 (and its section, when it is one).
 - One line: command + pointer, no prose. Next step, constraints and decisions live in the file —
   never repeat them in the prompt.
