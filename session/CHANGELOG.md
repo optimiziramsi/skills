@@ -4,6 +4,10 @@ Versions of the `session@optimiziramsi` plugin. History before the split into on
 (the single `optimiziramsi-skills` plugin, ≤ 0.0.13) is in the
 [marketplace CHANGELOG](https://github.com/optimiziramsi/skills/blob/main/CHANGELOG.md).
 
+## 0.3.2 — 2026-12-05
+
+- Tests only: the Stop note is checked to name no `continue` command at all.
+
 ## 0.3.1 — 2026-11-15
 
 - In a desktop-app worktree chat the project dir is the main checkout and only the cwd is the worktree. The session-start state line now reports the worktree's branch and uncommitted count there, and the Stop notes stay silent as they were meant to in a worktree.

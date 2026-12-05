@@ -35,7 +35,7 @@ with scratch_repo(files={".agent/handoff.md": "next up\n"}) as r:
     check("a committed handoff's age is noted",
           body.get("systemMessage", "").startswith("[session] .agent/handoff.md last updated ")
           and body["systemMessage"].endswith(" ago."), out)
-    check("the note carries no instruction", "read it" not in out and "/continue" not in out, out)
+    check("the note carries no instruction", "read it" not in out and "continue" not in out, out)
     check("the note never blocks", code == 0 and err == "" and "decision" not in body, (code, err))
     check("the note is a systemMessage only", list(body) == ["systemMessage"], body)
 

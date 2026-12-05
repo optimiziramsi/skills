@@ -2,6 +2,12 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
+## 0.2.7 — 2026-12-05
+
+- `/repack` and the nudges name the full `/session:continue`, never the bare command name, which
+  can hit a built-in app command. Without the `session` plugin the resume prompt starts with
+  plain text `Let's continue`.
+
 ## 0.2.6 — 2026-12-03
 
 - `/repack` no longer offers a `Clear` button: a button click goes through the model as a reply,

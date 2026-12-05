@@ -7,7 +7,7 @@ cache-read + output tokens) against CONTEXT_WINDOW_TOKENS. Each threshold in CON
 nudges once per session. What a threshold says depends on its place in the sorted list:
   hint      — every level before the last two: a line for the user only; the model is told nothing
   action    — the second-to-last level: the user line plus model context saying a handoff is
-              needed at the next stopping point (`/repack`, then `/clear` → `/continue`)
+              needed at the next stopping point (`/repack`, then `/clear` → `/session:continue`)
   red alert — the last level: both again, plainly — finish the step, start nothing new, hand off
 With two levels the first is the action level and the last the red alert; a single level is the
 action level. A hook cannot clear or compact a session itself — it can only say so.
@@ -117,18 +117,18 @@ def nudge(pct, level, tokens):
     head = f"[context] {pct}% of {fmt(window())} used ({fmt(tokens)} tokens)"
     kind = tier(level)
     if kind == "alert":
-        return (f"{head} — past the safe range: hand off now (/repack, then /clear → /continue). "
+        return (f"{head} — past the safe range: hand off now (/repack, then /clear → /session:continue). "
                 "Reply 'remind me later', 'keep going', or 'topic done' to override.",
                 f"Context usage is {pct}% of the window — past the safe range. Finish the step you "
                 "are in, start nothing new, and tell the user in your next report that a handoff is "
                 "needed now (/repack). If they say 'remind me later', 'keep going', or 'topic done', "
                 "accept it — this hook records the answer.")
     if kind == "action":
-        return (f"{head} — time for a handoff: /repack writes it, then /clear → /continue. "
+        return (f"{head} — time for a handoff: /repack writes it, then /clear → /session:continue. "
                 "Reply 'remind me later', 'keep going', or 'topic done' to override.",
                 f"Context usage is {pct}% of the window — the handoff level. Tell the user plainly, "
                 "at the next stopping point (finish the current step first), that a handoff is "
-                "needed now: offer /repack (writes the handoff; then they run /clear and /continue). "
+                "needed now: offer /repack (writes the handoff; then they run /clear and /session:continue). "
                 "If they say 'remind me later', 'keep going', or 'topic done', accept it — this "
                 "hook records the answer.")
     return f"{head} — fine for now; plan a handoff at the next topic boundary.", None
