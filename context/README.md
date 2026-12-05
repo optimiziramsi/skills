@@ -5,7 +5,7 @@ The `context@optimiziramsi` plugin, one of the [optimiziramsi marketplace](../RE
 The CCD UI no longer shows a context bar, so this plugin says it: how full the window is, at a
 few thresholds — first a hint for you, then that it's time for a handoff, then that it is needed
 now. `/repack` writes the handoff
-so a fresh session (`/clear` → `/continue`) picks the work up with none of the weight.
+so a fresh session (`/clear` → `/session:continue`) picks the work up with none of the weight.
 
 ## Contents
 

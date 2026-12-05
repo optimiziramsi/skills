@@ -4,8 +4,9 @@ Versions of the `context@optimiziramsi` plugin.
 
 ## 0.2.7 — unreleased
 
-- `/repack`'s resume prompt is plain text `Let's continue <topic> — read the handoff in <path>`,
-  no longer a `/continue` command: a pasted `/` line opened a modal in the desktop app.
+- `/repack` and the nudges name the full `/session:continue`, never the bare command name, which
+  can hit a built-in app command. Without the `session` plugin the resume prompt starts with
+  plain text `Let's continue`.
 
 ## 0.2.6 — 2026-12-03
 

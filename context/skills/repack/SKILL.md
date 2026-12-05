@@ -1,7 +1,7 @@
 ---
 name: repack
 description: >-
-  Refresh a long chat — write the next-session handoff, then hand the user /clear → /continue so
+  Refresh a long chat — write the next-session handoff, then hand the user /clear → /session:continue so
   the work resumes in a fresh context window. Use when the context nudge reaches the handoff
   level, or the user says "repack", "refresh the chat", "context is getting full", "fresh
   session", "start clean". If the topic is already done, skip the handoff and just offer /clear.
@@ -34,7 +34,7 @@ weight. The agent cannot clear or compact a session — that is always the user'
 ## The resume prompt
 
 ```
-Let's continue <topic> — read the handoff in <path>
+/session:continue <topic> — read the handoff in <path>
 ```
 
 A worktree topic, for example:
@@ -43,9 +43,10 @@ A worktree topic, for example:
 /parallel-work:worktree continue login-form — read the Handoff section in .agent/plan/261114_075116_login-form.md
 ```
 
-- Plain text `Let's continue`, never a `/continue` slash command (in the desktop app a pasted `/`
-  line opens a modal instead of sending). The `session` plugin's `continue` skill
-  triggers on it. Work under another skill keeps that skill's full `/plugin:skill` name.
+- The command is always a full `/plugin:skill` name — `/session:continue` where the `session`
+  plugin is enabled, or the skill the work runs under. Never the bare command name: it can
+  hit a built-in app command instead. Without the `session` plugin, start the line with plain
+  text `Let's continue` instead.
 - The path is the handoff file actually written in step 3 (and its section, when it is one).
 - One line: command + pointer, no prose. Next step, constraints and decisions live in the file —
   never repeat them in the prompt.

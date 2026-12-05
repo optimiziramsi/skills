@@ -1,6 +1,6 @@
 ---
 description: >-
-  Repack — write the handoff, then hand over /clear → /continue for a fresh context (runs the
+  Repack — write the handoff, then hand over /clear → /session:continue for a fresh context (runs the
   repack skill)
 disable-model-invocation: true
 ---
