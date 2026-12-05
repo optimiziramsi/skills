@@ -2,7 +2,7 @@
 
 Versions of the `context@optimiziramsi` plugin.
 
-## 0.2.7 — unreleased
+## 0.2.7 — 2026-12-05
 
 - `/repack` and the nudges name the full `/session:continue`, never the bare command name, which
   can hit a built-in app command. Without the `session` plugin the resume prompt starts with

@@ -1,7 +1,7 @@
 {
   "name": "context",
   "displayName": "optimiziramsi context",
-  "version": "0.2.7-dev.2",
+  "version": "0.2.7",
   "description": "Context-window awareness — nudges at 15% / 25% / 35% of a 1M window (configurable): a hint for the user, then that a handoff is needed, then that it is needed now; honors 'remind me later' / 'keep going' / 'topic done', and /repack writes the handoff for a /clear → /session:continue refresh.",
   "author": {
     "name": "optimiziramsi",

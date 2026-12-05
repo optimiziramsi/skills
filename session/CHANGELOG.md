@@ -4,7 +4,7 @@ Versions of the `session@optimiziramsi` plugin. History before the split into on
 (the single `optimiziramsi-skills` plugin, ≤ 0.0.13) is in the
 [marketplace CHANGELOG](https://github.com/optimiziramsi/skills/blob/main/CHANGELOG.md).
 
-## 0.3.2 — unreleased
+## 0.3.2 — 2026-12-05
 
 - Tests only: the Stop note is checked to name no `continue` command at all.
 
